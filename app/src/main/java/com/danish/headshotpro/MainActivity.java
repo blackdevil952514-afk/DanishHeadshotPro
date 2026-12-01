@@ -8,8 +8,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
-import android.widget.*;
 import android.view.View;
+import android.widget.*;
 
 public class MainActivity extends Activity {
 
@@ -21,7 +21,6 @@ public class MainActivity extends Activity {
 
     private LinearLayout root, content;
     private TextView selectedValues;
-
     private String selectedDevice = "MID-RANGE ANDROID";
 
     @Override
@@ -52,20 +51,18 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(label);
         b.setTextColor(Color.BLACK);
-        b.setTextSize(13);
+        b.setTextSize(12);
         b.setGravity(Gravity.CENTER);
         b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         b.setAllCaps(false);
-        b.setPadding(8, 0, 8, 0);
-        b.setMinHeight(52);
-        b.setMinimumHeight(52);
+        b.setMinHeight(50);
+        b.setMinimumHeight(50);
         b.setBackground(shape(red, 18));
         return b;
     }
 
     private void addLogo() {
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(0, 2, 0, 8);
 
@@ -82,7 +79,7 @@ public class MainActivity extends Activity {
         words.setOrientation(LinearLayout.VERTICAL);
         words.addView(text("DANISH", 21, red, true));
         words.addView(text("HEADSHOT PRO MAX", 13, white, true));
-        words.addView(text("AIM SMART  •  PLAY FAIR", 10, muted, true));
+        words.addView(text("AIM SMART • PLAY FAIR", 10, muted, true));
 
         row.addView(words);
         root.addView(row);
@@ -97,7 +94,6 @@ public class MainActivity extends Activity {
         addLogo();
 
         TextView sub = text(title.toUpperCase(), 12, muted, true);
-        sub.setPadding(2, 2, 0, 8);
         root.addView(sub);
 
         ScrollView scroll = new ScrollView(this);
@@ -163,7 +159,7 @@ public class MainActivity extends Activity {
     }
 
     private void showHome() {
-        base("Your practice dashboard");
+        base("Your Dashboard");
 
         TextView hero = text(
             "AIM SMART.\nPRACTICE DAILY.\nPLAY FAIR.",
@@ -177,17 +173,16 @@ public class MainActivity extends Activity {
 
         card("YOUR DEVICE",
             Build.MANUFACTURER.toUpperCase() + " " +
-            Build.MODEL + "\nAndroid " +
-            Build.VERSION.RELEASE);
+            Build.MODEL + "\nAndroid " + Build.VERSION.RELEASE);
 
         panelButton("OPEN MAX PANEL", this::showPanel);
         panelButton("SENSITIVITY SETTINGS", this::showSensi);
         panelButton("MOVEMENT SETTINGS", this::showMovement);
         panelButton("HUD SETTINGS", this::showHud);
 
-        card("FAIR PLAY NOTICE",
-            "Manual gaming guides and calibration only. " +
-            "This app does not control Free Fire MAX or modify game files.");
+        card("FAIR PLAY",
+            "Gaming settings and manual calibration only. " +
+            "This app does not control Free Fire MAX.");
     }
 
     private void showPanel() {
@@ -201,81 +196,45 @@ public class MainActivity extends Activity {
         content.addView(heading);
 
         card("DANISH HEADSHOT PRO",
-            "Your gaming settings and calibration center.");
+            "Your gaming settings center.");
 
-        panelButton("AUTO HEAD AIM CALIBRATION",
-            this::showAutoAim);
-
-        panelButton("HEADSHOT GUIDE",
-            this::showHeadshotGuide);
-
-        panelButton("SENSITIVITY SETTINGS",
-            this::showSensi);
-
-        panelButton("MOVEMENT CONTROL",
-            this::showMovement);
-
-        panelButton("HUD SETTINGS",
-            this::showHud);
-
-        panelButton("SOFT WRAP",
-            this::showSoftWrap);
+        panelButton("AIM CALIBRATION", this::showAutoAim);
+        panelButton("SENSITIVITY SETTINGS", this::showSensi);
+        panelButton("MOVEMENT CONTROL", this::showMovement);
+        panelButton("HUD SETTINGS", this::showHud);
+        panelButton("DISPLAY SETTINGS", this::showSoftWrap);
     }
 
     private void showAutoAim() {
-        base("Auto Head Aim Calibration");
+        base("Aim Calibration");
 
         TextView heading = text(
-            "AIM CALIBRATION", 24, red, true
+            "AIM CALIBRATION", 23, red, true
         );
         heading.setGravity(Gravity.CENTER);
         heading.setPadding(0, 16, 0, 12);
         content.addView(heading);
 
-        card("MANUAL AIM ASSIST",
-            "Set up your sensitivity, drag control and HUD " +
-            "to make your own aiming more comfortable.");
+        card("SELECTED DEVICE", selectedDevice);
 
-        panelButton("CHOOSE DEVICE",
-            this::showSensi);
+        panelButton("DEVICE SENSITIVITY", this::showSensi);
+        panelButton("MOVEMENT CONTROL", this::showMovement);
+        panelButton("HUD SETTINGS", this::showHud);
 
-        panelButton("MOVEMENT SETTINGS",
-            this::showMovement);
+        card("AIM SETTINGS",
+            "Use your selected sensitivity and HUD settings " +
+            "to configure your controls manually.");
 
-        panelButton("CHOOSE FINGER HUD",
-            this::showHud);
-
-        card("FIRE + DRAG",
-            "Keep your finger on the fire button and practice " +
-            "a small controlled upward drag when aiming at an opponent.");
-
-        card("IMPORTANT",
-            "This is a manual calibration feature. It does not " +
-            "automatically identify opponents or move the game's aim.");
-    }
-
-    private void showHeadshotGuide() {
-        base("Headshot Guide");
-
-        card("HEADSHOT PRACTICE",
-            "Improve your timing, aim placement and drag control.");
-
-        card("HOW TO PRACTICE",
-            "1. Open the game's Training Ground.\n" +
-            "2. Aim comfortably at the opponent.\n" +
-            "3. Press fire and practice a small upward drag.\n" +
-            "4. Adjust sensitivity gradually.");
-
-        card("HEADSHOT TIP",
-            "Avoid large sudden drags. Find a comfortable " +
-            "movement and repeat it consistently.");
+        card("LIMITATION",
+            "This feature cannot detect opponents or automatically " +
+            "move the game crosshair.");
     }
 
     private void showSensi() {
-        base("Sensitivity Guide");
+        base("Sensitivity Settings");
 
         card("CHOOSE DEVICE CLASS",
-            "Select your device type to see suggested starting values.");
+            "Select your Android device type.");
 
         selectedValues = text(
             "Selected: " + selectedDevice,
@@ -305,49 +264,40 @@ public class MainActivity extends Activity {
             panelButton(devices[i], () -> {
                 selectedDevice = devices[index];
                 selectedValues.setText(
-                    selectedDevice + "\n\n" +
-                    vals[index] +
-                    "\n\nApply manually and test."
+                    "Selected: " + selectedDevice +
+                    "\n\n" + vals[index] +
+                    "\n\nApply manually in the game."
                 );
             });
         }
 
-        card("ANDROID BRANDS",
+        card("SUPPORTED BRANDS",
             "Vivo • Samsung • Xiaomi • Redmi • POCO\n" +
             "OPPO • Realme • OnePlus • Motorola\n" +
             "Google Pixel • Nothing • Infinix • Tecno");
 
-        card("IMPORTANT",
-            "These are starting suggestions, not guaranteed headshots. " +
-            "Fine-tune them in the game.");
+        card("NOTE",
+            "Values are starting suggestions, not guaranteed results.");
     }
 
     private void showMovement() {
         base("Movement Settings");
 
         card("MOVEMENT CONTROL",
-            "Practice smooth movement while keeping your aim steady.");
+            "Configure your movement controls comfortably.");
 
         card("LEFT THUMB",
-            "Use the movement joystick. Avoid unnecessary sharp turns.");
+            "Movement joystick.");
 
-        card("JUMP + CROUCH",
+        card("JUMP AND CROUCH",
             "Keep jump and crouch buttons within comfortable reach.");
 
         card("DRAG CONTROL",
-            "Practice short controlled upward drags while firing. " +
-            "Avoid moving your aim too far.");
-
-        card("MOVEMENT PRACTICE",
-            "Move sideways, stop briefly, aim and fire. " +
-            "Repeat slowly until your movement feels comfortable.");
+            "Use controlled finger movement while aiming.");
     }
 
     private void showHud() {
         base("HUD Layouts");
-
-        card("CHOOSE YOUR FINGER STYLE",
-            "Use the layout that feels most comfortable.");
 
         card("2 FINGER HUD",
             "Left thumb: Movement\n" +
@@ -364,29 +314,19 @@ public class MainActivity extends Activity {
             "Right index: Scope\n" +
             "Right thumb: Aim and movement actions.");
 
-        card("HUD TIP",
-            "Keep fire and scope buttons easy to reach. " +
-            "Adjust their positions in the game's HUD editor.");
+        card("HUD SETTINGS",
+            "Adjust button positions and sizes in the game's HUD editor.");
     }
 
     private void showSoftWrap() {
-        base("Soft Wrap");
+        base("Display Settings");
 
-        card("SOFT WRAP",
-            "Text automatically wraps to fit your phone screen.");
+        card("DANISH HEADSHOT PRO MAX",
+            "AIM SMART.\n" +
+            "PRACTICE DAILY.\n" +
+            "PLAY FAIR.");
 
-        TextView sample = text(
-            "DANISH HEADSHOT PRO MAX\n" +
-            "AIM SMART. PRACTICE DAILY.\n" +
-            "HEADSHOT TRAINING",
-            17, white, true
-        );
-
-        sample.setBackground(shape(panel, 18));
-        sample.setPadding(16, 18, 16, 18);
-        content.addView(sample);
-
-        card("NOTE",
-            "This is a display feature. It does not change game controls.");
+        card("DISPLAY",
+            "Content automatically wraps to fit your phone screen.");
     }
 }
